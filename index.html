@@ -15,6 +15,19 @@
   <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Safety net: if JavaScript is unavailable or fails to load,
+       show all content immediately instead of waiting for the
+       scroll-reveal observer that would never run. -->
+  <noscript>
+    <style>
+      .reveal, .fade-up, .scale-in, .stagger {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+      }
+    </style>
+  </noscript>
 </head>
 <body>
   <!-- =========================================================

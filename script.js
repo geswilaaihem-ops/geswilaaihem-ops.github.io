@@ -152,7 +152,9 @@
   const canvas = $('#particles');
   const cctx   = canvas ? canvas.getContext('2d') : null;
 
-  if (canvas && cctx && !reduce) {
+  // Skip the particle loop on touch devices — phones don't need a
+  // permanent rAF loop, and CSS hides the canvas there anyway.
+  if (canvas && cctx && !reduce && !isTouch) {
     let W = 0, H = 0, dpr = 1, particles = [], rafId = null;
     const LINK_DIST = 130;
 

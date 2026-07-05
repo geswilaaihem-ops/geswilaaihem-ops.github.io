@@ -176,6 +176,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   transform: scale(1);
 }
 
+/* Once revealed, release the GPU layer — holding ~50 will-change
+   layers open at once causes jank and flashes on phones */
+.reveal.active,
+.fade-up.active,
+.scale-in.active { will-change: auto; }
+
 /* Staggered delays — used on TEXT only (heading -> paragraph -> CTA).
    Cards are staggered from JS by batch index instead, so they never
    carry transition-delay (which would also delay their hover effects). */
@@ -1582,4 +1588,44 @@ body.modal-open { overflow: hidden; }
   .container { padding: 0 18px; }
   .btn { padding: 12px 18px; font-size: 0.9rem; }
   .section__head { margin-bottom: 40px; }
+}
+
+/* -------------------------------------------------------------
+   17. Mobile performance mode
+   backdrop-filter (frosted glass) and large animated blurs are
+   the main sources of scroll lag on phones. Below 760px we keep
+   the same look using near-opaque gradients instead of live blur,
+   shrink the decorative glows, and turn the particle canvas off.
+   ------------------------------------------------------------- */
+@media (max-width: 760px) {
+  /* Glass surfaces: same tint + gradient border, no live blur */
+  .glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background:
+      linear-gradient(180deg, rgba(19, 27, 45, 0.96), rgba(12, 17, 30, 0.96)) padding-box,
+      linear-gradient(140deg, rgba(120, 180, 255, 0.22), rgba(168, 85, 247, 0.10) 40%, rgba(0, 229, 255, 0.08)) border-box;
+  }
+  .nav.is-scrolled {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(8, 11, 20, 0.94);
+  }
+  .nav__links,
+  .hero__status,
+  .chip,
+  .modal-overlay {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .nav__links   { background: rgba(8, 11, 20, 0.97); }
+  .chip         { background: rgba(15, 22, 40, 0.92); }
+  .hero__status { background: rgba(15, 22, 40, 0.85); }
+
+  /* Decorative background: smaller, static, canvas off */
+  .bg__glow { width: 380px; height: 380px; filter: blur(70px); animation: none; }
+  .bg__particles { display: none; }
+
+  /* Don't pre-reserve GPU layers for reveals on phones */
+  .reveal, .fade-up, .scale-in { will-change: auto; }
 }
